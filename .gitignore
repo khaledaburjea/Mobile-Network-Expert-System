@@ -1,0 +1,17 @@
+# Python temporary files
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Prolog temporary files
+*.qlf
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary documents
+~$*
+*.tmp
