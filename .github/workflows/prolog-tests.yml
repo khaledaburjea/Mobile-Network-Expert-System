@@ -1,0 +1,28 @@
+name: Prolog Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install SWI-Prolog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y swi-prolog-nox
+
+      - name: Run Prolog tests
+        run: |
+          swipl -q -s tests/prolog_tests.pl \
+            -g run_tests -t halt
+
+      - name: Check static consistency
+        run: |
+          python3 tests/verify_static_consistency.py
